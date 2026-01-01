@@ -19,5 +19,19 @@ test("a field containing a newline is quoted", () => {
 });
 
 test("toCsv joins rows with newlines", () => {
-  assert.equal(toCsv([["a", "b"], ["c", "d"]]), "a,b\nc,d");
+  assert.equal(
+    toCsv([{ first: "a", second: "b" }, { first: "c", second: "d" }]),
+    "first,second\na,b\nc,d",
+  );
+});
+
+test("toCsv writes a header row built from the field keys", () => {
+  assert.equal(
+    toCsv([{ name: "Jane", dept: "finance" }]),
+    "name,dept\nJane,finance",
+  );
+});
+
+test("toCsv returns an empty string for no rows", () => {
+  assert.equal(toCsv([]), "");
 });

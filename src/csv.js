@@ -9,5 +9,9 @@ export function toCsvRow(fields) {
 }
 
 export function toCsv(rows) {
-  return rows.map(toCsvRow).join("\n");
+  if (rows.length === 0) return "";
+  const keys = Object.keys(rows[0]);
+  const header = toCsvRow(keys);
+  const body = rows.map((row) => toCsvRow(keys.map((key) => row[key])));
+  return [header, ...body].join("\n");
 }
