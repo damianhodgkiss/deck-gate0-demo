@@ -1,11 +1,14 @@
 // Minimal CSV row builder.
-//
-// KNOWN BUG: a field that contains a comma, a double-quote, or a newline must
-// be quoted per RFC 4180 (wrap in double-quotes, double any embedded quote).
-// This implementation just joins on commas, so those fields corrupt the row.
+
+function quoteField(field) {
+  if (/[",\n]/.test(field)) {
+    return `"${field.replace(/"/g, '""')}"`;
+  }
+  return field;
+}
 
 export function toCsvRow(fields) {
-  return fields.join(",");
+  return fields.map(quoteField).join(",");
 }
 
 export function toCsv(rows) {
